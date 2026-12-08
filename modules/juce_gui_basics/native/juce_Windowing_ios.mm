@@ -347,7 +347,11 @@ API_AVAILABLE (ios (13.0))
                                    options: (UISceneConnectionOptions*) options
 {
     auto* config = connectingSceneSession.configuration;
-    config.delegateClass = JuceAppSceneDelegate.class;
+
+    // Every window follows the last scene the scene delegate reports, so an external display's scene would take the app's UI off the device.
+    if ([connectingSceneSession.role isEqualToString: UIWindowSceneSessionRoleApplication])
+        config.delegateClass = JuceAppSceneDelegate.class;
+
     return config;
 }
 
